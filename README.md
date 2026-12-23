@@ -38,6 +38,8 @@ An async-first Rust client for the [SMSGate](https://sms-gate.app) API: send and
 - Basic and JWT authentication; token generate, refresh, and revoke
 - Full API coverage: text, data, and MMS messages, inbox, devices, settings, webhooks, health, logs
 - Scheduling, TTL, delivery reports, and message priority
+- Device state (`Active` / `Disabled`) on `Device.state`, defaulting to `Active` when absent
+- Message lifecycle webhook events: `message:sent`, `message:delivered`, `message:failed`, `message:cancelled`
 - Webhook payload signature verification (HMAC-SHA256)
 - End-to-end encryption (AES-256-CBC + PBKDF2) behind the `encryption` feature
 - `rustls` TLS by default, no OpenSSL dependency (`native-tls` feature available)
