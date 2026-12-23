@@ -12,10 +12,18 @@ pub struct WebhookEvent(pub String);
 impl WebhookEvent {
     pub const SMS_RECEIVED: &'static str = "sms:received";
     pub const SMS_DATA_RECEIVED: &'static str = "sms:data-received";
+    /// Deprecated: use MESSAGE_SENT instead.
     pub const SMS_SENT: &'static str = "sms:sent";
+    /// Deprecated: use MESSAGE_DELIVERED instead.
     pub const SMS_DELIVERED: &'static str = "sms:delivered";
+    /// Deprecated: use MESSAGE_FAILED instead.
     pub const SMS_FAILED: &'static str = "sms:failed";
+    /// Deprecated: use MESSAGE_CANCELLED instead.
     pub const SMS_CANCELLED: &'static str = "sms:cancelled";
+    pub const MESSAGE_SENT: &'static str = "message:sent";
+    pub const MESSAGE_DELIVERED: &'static str = "message:delivered";
+    pub const MESSAGE_FAILED: &'static str = "message:failed";
+    pub const MESSAGE_CANCELLED: &'static str = "message:cancelled";
     pub const SYSTEM_PING: &'static str = "system:ping";
     pub const MMS_RECEIVED: &'static str = "mms:received";
     pub const MMS_DOWNLOADED: &'static str = "mms:downloaded";
@@ -44,6 +52,10 @@ pub const WEBHOOK_EVENT_TYPES: &[&str] = &[
     WebhookEvent::SMS_DELIVERED,
     WebhookEvent::SMS_FAILED,
     WebhookEvent::SMS_CANCELLED,
+    WebhookEvent::MESSAGE_SENT,
+    WebhookEvent::MESSAGE_DELIVERED,
+    WebhookEvent::MESSAGE_FAILED,
+    WebhookEvent::MESSAGE_CANCELLED,
     WebhookEvent::SYSTEM_PING,
     WebhookEvent::MMS_RECEIVED,
     WebhookEvent::MMS_DOWNLOADED,

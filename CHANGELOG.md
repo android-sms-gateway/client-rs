@@ -7,8 +7,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 
 ### New Features
+#### Message webhook events
+- **`message:*` event types** — added `WebhookEvent::MESSAGE_SENT`, `MESSAGE_DELIVERED`, `MESSAGE_FAILED`, and `MESSAGE_CANCELLED` (`message:sent`, `message:delivered`, `message:failed`, `message:cancelled`). They are included in `WEBHOOK_EVENT_TYPES` and accepted by `is_valid_webhook_event`. The legacy `SMS_*` constants remain available and are marked deprecated in favor of the `message:*` names.
+
+## [0.4.0] - 2026-11-25
+
+### New Features
+#### Device state
+- **`Device.state`** — added `DeviceState` (`Active` / `Disabled`), exposed as `Device.state`. It is read from `state` when present and defaults to `Active` when the field is absent, so payloads without it still deserialize.
+
+## [0.3.2] - 2026-10-17
+
+### New Features
 #### Message creation timestamp
 - **`createdAt` in message states** — `MessageState.created_at` is an optional `DateTime<Utc>` carrying the message creation time. It is read from `createdAt` when present, normalized to UTC on parse (RFC 3339 offsets are accepted), and omitted from serialized output when `None`. Payloads without the field still deserialize.
+
+## [0.3.1] - 2026-09-22
+
+### Maintenance
+
+- No user-facing API changes. Added a test ensuring `Message.priority` always serializes (including the zero value), and introduced this changelog with a README update.
 
 ## [0.3.0] - 2026-09-01
 

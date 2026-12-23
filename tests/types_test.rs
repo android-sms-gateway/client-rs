@@ -371,6 +371,28 @@ fn test_webhook_event_serde() {
 }
 
 #[test]
+fn test_message_and_legacy_sms_event_serde_byte_exact() {
+    // New message:* names, byte-exact wire values.
+    for (constant, wire) in [
+        (WebhookEvent::MESSAGE_SENT, "\"message:sent\""),
+        (WebhookEvent::MESSAGE_DELIVERED, "\"message:delivered\""),
+        (WebhookEvent::MESSAGE_FAILED, "\"message:failed\""),
+        (WebhookEvent::MESSAGE_CANCELLED, "\"message:cancelled\""),
+        // Legacy sms:* names retained, byte-exact wire values.
+        (WebhookEvent::SMS_SENT, "\"sms:sent\""),
+        (WebhookEvent::SMS_DELIVERED, "\"sms:delivered\""),
+        (WebhookEvent::SMS_FAILED, "\"sms:failed\""),
+        (WebhookEvent::SMS_CANCELLED, "\"sms:cancelled\""),
+    ] {
+        let event = WebhookEvent::new(constant);
+        let json = serde_json::to_string(&event).unwrap();
+        assert_eq!(json, wire);
+        let deserialized: WebhookEvent = serde_json::from_str(&json).unwrap();
+        assert_eq!(deserialized.as_str(), constant);
+    }
+}
+
+#[test]
 fn test_webhook_validate_valid() {
     let wh = Webhook {
         id: None,
@@ -640,6 +662,29 @@ fn test_batch_webhook_event_constants() {
     assert!(WEBHOOK_EVENT_TYPES.contains(&WebhookEvent::MMS_BATCH_DOWNLOADED));
     assert!(is_valid_webhook_event(WebhookEvent::SMS_BATCH_RECEIVED));
     assert!(is_valid_webhook_event(WebhookEvent::MMS_BATCH_DOWNLOADED));
+}
+
+#[test]
+fn test_message_webhook_event_constants() {
+    // Byte-exact values, mirrored from client-go domain_webhooks.go.
+    assert_eq!(WebhookEvent::MESSAGE_SENT, "message:sent");
+    assert_eq!(WebhookEvent::MESSAGE_DELIVERED, "message:delivered");
+    assert_eq!(WebhookEvent::MESSAGE_FAILED, "message:failed");
+    assert_eq!(WebhookEvent::MESSAGE_CANCELLED, "message:cancelled");
+    // Legacy sms:* values retained byte-identically.
+    assert_eq!(WebhookEvent::SMS_SENT, "sms:sent");
+    assert_eq!(WebhookEvent::SMS_DELIVERED, "sms:delivered");
+    assert_eq!(WebhookEvent::SMS_FAILED, "sms:failed");
+    assert_eq!(WebhookEvent::SMS_CANCELLED, "sms:cancelled");
+    // Registration list and validator accept the new names.
+    assert!(WEBHOOK_EVENT_TYPES.contains(&WebhookEvent::MESSAGE_SENT));
+    assert!(WEBHOOK_EVENT_TYPES.contains(&WebhookEvent::MESSAGE_DELIVERED));
+    assert!(WEBHOOK_EVENT_TYPES.contains(&WebhookEvent::MESSAGE_FAILED));
+    assert!(WEBHOOK_EVENT_TYPES.contains(&WebhookEvent::MESSAGE_CANCELLED));
+    assert!(is_valid_webhook_event(WebhookEvent::MESSAGE_SENT));
+    assert!(is_valid_webhook_event(WebhookEvent::MESSAGE_DELIVERED));
+    assert!(is_valid_webhook_event(WebhookEvent::MESSAGE_FAILED));
+    assert!(is_valid_webhook_event(WebhookEvent::MESSAGE_CANCELLED));
 }
 
 #[test]
